@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Lumora Demo — Your AI Team Building</title>
+<meta name="description" content="Walk through a 3D virtual headquarters where an AI team works at the same time. Tap any room or AI employee to see live status.">
+<style>
+  :root{--bg:#0b091c;--line:rgba(255,255,255,.14);--muted:#a9b0c8}
+  *{box-sizing:border-box}
+  html,body{margin:0;height:100%;background:var(--bg);color:#fff;font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
+  .bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 16px;border-bottom:1px solid var(--line);background:rgba(11,9,28,.92)}
+  .bar img{display:block;width:104px;height:38px;object-fit:contain}
+  .bar .t{flex:1;text-align:center;font-size:13px;color:var(--muted);letter-spacing:.2px}
+  .bar .t b{color:#fff;font-weight:600}
+  .bar a.back{color:#fff;text-decoration:none;font-size:12px;border:1px solid var(--line);border-radius:999px;padding:8px 14px;white-space:nowrap}
+  .bar a.back:hover{background:rgba(255,255,255,.08)}
+  .frame{position:relative;height:calc(100% - 59px)}
+  iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#0b091c}
+  @media(max-width:560px){.bar .t{display:none}.bar{justify-content:space-between}}
+</style>
+</head>
+<body>
+  <div class="bar">
+    <a href="/" aria-label="Lumora home"><img src="lumora-logo.png" alt="Lumora"></a>
+    <div class="t"><b>Demo</b> · A virtual headquarters where your AI team works at the same time</div>
+    <a class="back" href="/">← Back to Lumora</a>
+  </div>
+  <div class="frame"><iframe src="ai-building.html" title="AI team virtual headquarters 3D demo" allow="fullscreen" loading="eager"></iframe></div>
+</body>
+</html>
