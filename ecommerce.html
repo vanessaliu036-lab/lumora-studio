@@ -63,6 +63,13 @@
           const body=document.createElement('div');
           const name=document.createElement('h3');name.textContent=product.name;
           const details=document.createElement('p');details.textContent='CJ SKU：'+product.sku+' · 供應商參考價 US
+          body.append(name,details);article.append(image,body);grid.append(article);
+        }
+        status.textContent='已從 CJ API 取得 '+products.length+' 件樣品 · 供應商參考價並非零售售價';
+      }catch(error){status.textContent='目前無法讀取 CJ 商品。請稍後重試。';}
+    })();
+  </script>
+</body>
 </html>+product.priceUsd;
           body.append(name,details);article.append(image,body);grid.append(article);
         }
