@@ -63,7 +63,16 @@
     .logo{display:inline-flex;align-items:center;line-height:0}
     .logo-image{display:block;width:118px;height:42px;object-fit:contain;filter:drop-shadow(0 0 10px rgba(255,255,255,.2))}
     .nav-links{display:flex;gap:22px;color:var(--muted);font-size:12px;white-space:nowrap}
-    .nav-links a:hover{color:white}
+    .nav-links a:hover,.nav-group[open]>summary{color:white}
+    .nav-group{position:relative}
+    .nav-group summary{cursor:pointer;list-style:none}
+    .nav-group summary::-webkit-details-marker{display:none}
+    .nav-group summary:after{content:"⌄";margin-left:5px;opacity:.75}
+    .nav-menu{position:absolute;top:calc(100% + 18px);left:-16px;min-width:190px;padding:10px;border:1px solid var(--line);border-radius:18px;background:rgba(17,14,39,.96);box-shadow:0 14px 40px rgba(0,0,0,.35);display:grid;gap:2px}
+    .nav-menu a{padding:9px 11px;border-radius:10px;text-decoration:none}
+    .nav-menu a:hover{background:rgba(255,255,255,.08)}
+    .nav-toggle{display:none;background:transparent;color:white;border:1px solid var(--line);border-radius:50%;width:42px;height:42px;padding:10px;cursor:pointer}
+    .nav-toggle span{display:block;height:2px;background:white;margin:4px 0}
     .btn{
       border:0; cursor:pointer; border-radius:999px;
       padding:14px 22px; color:white;
@@ -1731,23 +1740,22 @@
   </style>
 </head>
 <body>
-  <nav class="nav">
+  <nav class="nav" aria-label="Main navigation">
     <a href="#top" class="logo" aria-label="Lumora home"><img class="logo-image" src="lumora-logo.png" alt="Lumora" /></a>
-    <div class="nav-links">
-      <a href="#why">Why Lumora</a>
-      <a href="#process">How It Works</a>
-      <a href="#gallery">Personal</a>
-      <a href="#brand-campaign">Branding</a>
-      <a href="#pricing">Pricing</a>
-      <a href="#faq">FAQ</a>
-      <a href="#contact">Contact</a>
-      <a href="/demo">Demo</a>
-      <a href="/blog">Journal</a>
-      <a href="white-label.html" target="_blank" rel="noopener">White Label</a>
-      <a href="lamura-os.html">Lumora OS</a>
-      <a href="ecommerce.html">電商方案</a>
+    <div class="nav-links" id="primary-nav">
+      <details class="nav-group"><summary>AI Team</summary><div class="nav-menu">
+        <a href="#why">Why Lumora</a><a href="#process">How It Works</a><a href="#brand-campaign">Brand Studio</a><a href="lamura-os.html">Lumora OS</a><a href="white-label.html">White Label</a>
+      </div></details>
+      <details class="nav-group"><summary>AI Twin</summary><div class="nav-menu">
+        <a href="#gallery">Personal</a><a href="#personal-motion">Motion</a><a href="#pricing">Pricing</a><a href="/demo">Demo</a>
+      </div></details>
+      <a href="/blog">Journal</a><a href="#faq">FAQ</a>
+      <details class="nav-group"><summary>電商與 CJ</summary><div class="nav-menu">
+        <a href="/cj-store.html">CJ 商品選購</a><a href="/cj-dropshipping.html">CJ 服務介紹</a><a href="ecommerce.html">電商合作方案</a>
+      </div></details>
     </div>
-    <button class="btn btn-primary" data-open-contact>Start Your Portrait ↗</button>
+    <button class="nav-toggle" type="button" aria-controls="primary-nav" aria-expanded="false" aria-label="Open menu"><span></span><span></span><span></span></button>
+    <button class="btn btn-primary" data-open-contact>Start Your AI Twin ↗</button>
   </nav>
 
   <main id="top">
@@ -3048,6 +3056,24 @@
         const telegramStart = `order_${inquiryId}_${priceKey}_${inquiryInput.quoted || "custom"}`;
         const telegramUrl = `https://t.me/${TELEGRAM_BOT_USERNAME}?start=${encodeURIComponent(telegramStart)}`;
         window.location.assign(telegramUrl);
+      });
+    })();
+  </script>
+<script>
+    (() => {
+      const toggle=document.querySelector('.nav-toggle');
+      const menu=document.getElementById('primary-nav');
+      if(!toggle||!menu)return;
+      toggle.addEventListener('click',()=>{
+        const open=menu.classList.toggle('open');
+        toggle.setAttribute('aria-expanded',String(open));
+        toggle.setAttribute('aria-label',open?'Close menu':'Open menu');
+      });
+      menu.querySelectorAll('a').forEach(link=>link.addEventListener('click',()=>{
+        menu.classList.remove('open');toggle.setAttribute('aria-expanded','false');
+      }));
+      document.addEventListener('click',event=>{
+        if(!event.target.closest('.nav')){menu.querySelectorAll('details[open]').forEach(item=>item.open=false)}
       });
     })();
   </script>
