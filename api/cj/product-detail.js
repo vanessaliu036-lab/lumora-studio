@@ -8,6 +8,8 @@ const catalog={
 '2503010922151626000':{name:'雲朵褶皺斜背包',image:'https://oss-cf.cjdropshipping.com/product/2025/03/10/06/c089ea4a-d64f-4afe-a0a9-eb740365c4b5.jpg'},
 '1805165583710179328':{name:'條紋連帽上衣',image:'https://cf.cjdropshipping.com/504702c3-a202-4ab5-b5b4-feed63bca454.jpg'}
 };
+const money=n=>Math.round((Number(n)||0)*100)/100,retail=n=>money(Number(n)*1.4);
+function imageList(...values){const out=[];for(const value of values){let arr=value;if(typeof arr==='string'){try{const parsed=JSON.parse(arr);if(Array.isArray(parsed))arr=parsed;else arr=[arr]}catch{arr=[arr]}}if(Array.isArray(arr))for(const x of arr)if(typeof x==='string'&&/^https:\/\//i.test(x)&&!out.includes(x))out.push(x)}return out}
 async function cj(path){const r=await fetch(ORIGIN+path,{headers:{'CJ-Access-Token':await getToken()},signal:AbortSignal.timeout(12000)});const j=await r.json();if(!r.ok||j.code!==200)throw Error('product');return j.data}
 export default async function handler(req,res){
  res.setHeader('Content-Type','application/json; charset=utf-8');
@@ -17,8 +19,10 @@ export default async function handler(req,res){
  if(!catalog[pid]||!(country===''||country==='CN'||country==='US'))return res.status(400).json({ok:false,error:'商品或發貨地無效'});
  try{
   const d=await cj('/api2.0/v1/product/query?pid='+encodeURIComponent(pid)+(country?'&countryCode='+country:''));
-  const variants=(d.variants||[]).map(v=>({vid:String(v.vid||''),sku:String(v.variantSku||''),option:String(v.variantKey||v.variantNameEn||''),price:Number(v.variantSellPrice||d.sellPrice||0),stock:v.inventoryNum===null||v.inventoryNum===undefined?null:Number(v.inventoryNum)})).filter(v=>v.vid);
+  const variants=(d.variants||[]).map(v=>({vid:String(v.vid||''),option:String(v.variantKey||v.variantNameEn||''),retailPrice:retail(v.variantSellPrice||d.sellPrice||0),stock:v.inventoryNum===null||v.inventoryNum===undefined?null:Number(v.inventoryNum)})).filter(v=>v.vid);
+  const images=imageList(d.productImageSet,d.productImage,d.bigImage,d.bigImg,catalog[pid].image);
+  const cost=Number(d.sellPrice||0);
   res.setHeader('Cache-Control','public, s-maxage=60, stale-while-revalidate=120');
-  return res.status(200).json({ok:true,product:{pid:d.pid,name:d.productNameEn||d.nameEn||catalog[pid].name,image:d.bigImage||d.bigImg||catalog[pid].image,price:Number(d.sellPrice||0),variants}});
+  return res.status(200).json({ok:true,product:{pid,name:catalog[pid].name,image:d.bigImage||d.bigImg||catalog[pid].image,images,retailPrice:retail(cost),variants}});
  }catch{return res.status(502).json({ok:false,error:'CJ 商品詳情暫時無法讀取'})}
 }
