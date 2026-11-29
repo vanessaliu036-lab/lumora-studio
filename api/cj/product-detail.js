@@ -19,8 +19,8 @@ export default async function handler(req,res){
  if(!catalog[pid]||!(country===''||country==='CN'||country==='US'))return res.status(400).json({ok:false,error:'商品或發貨地無效'});
  try{
   const d=await cj('/api2.0/v1/product/query?pid='+encodeURIComponent(pid)+(country?'&countryCode='+country:''));
-  const variants=(d.variants||[]).map(v=>({vid:String(v.vid||''),option:String(v.variantKey||v.variantNameEn||''),retailPrice:retail(v.variantSellPrice||d.sellPrice||0),stock:v.inventoryNum===null||v.inventoryNum===undefined?null:Number(v.inventoryNum)})).filter(v=>v.vid);
-  const images=imageList(d.productImageSet,d.productImage,d.bigImage,d.bigImg,catalog[pid].image);
+  const variants=(d.variants||[]).map(v=>({vid:String(v.vid||''),option:String(v.variantKey||v.variantNameEn||''),image:String(v.variantImage||''),retailPrice:retail(v.variantSellPrice||d.sellPrice||0),stock:v.inventoryNum===null||v.inventoryNum===undefined?null:Number(v.inventoryNum)})).filter(v=>v.vid);
+  const images=imageList(d.productImageSet,d.productImage,d.variants?.map(v=>v.variantImage),d.bigImage,d.bigImg,catalog[pid].image);
   const cost=Number(d.sellPrice||0);
   res.setHeader('Cache-Control','public, s-maxage=60, stale-while-revalidate=120');
   return res.status(200).json({ok:true,product:{pid,name:catalog[pid].name,image:d.bigImage||d.bigImg||catalog[pid].image,images,retailPrice:retail(cost),variants}});
