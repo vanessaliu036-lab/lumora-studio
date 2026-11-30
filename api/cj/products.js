@@ -69,7 +69,7 @@ export default async function handler(req, res) {
       category: item.threeCategoryName ?? '',
       inventory: item.warehouseInventoryNum ?? null,
     }));
-    res.setHeader('Cache-Control', 'public, s-maxage=300, stale-while-revalidate=600');
+    res.setHeader('Cache-Control', 'no-store');
     return res.status(200).json({ ok: true, source: 'CJdropshipping', page, products });
   } catch {
     return res.status(502).json({ ok: false, error: 'CJ is temporarily unavailable' });
