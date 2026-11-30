@@ -20,9 +20,10 @@
     .partner-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.partner{padding:22px;border:1px solid var(--line);border-radius:20px;background:#ffffff08}.partner h3{margin:0 0 5px}.partner p{margin:0 0 13px;color:var(--muted);font-size:13px}.partner a{color:var(--mint);font-size:13px;font-weight:700}
     footer{border-top:1px solid var(--line);padding:26px 0 38px;color:var(--muted);font-size:12px}.footer-row{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap}
     .bag{position:fixed;right:20px;bottom:20px;z-index:20;box-shadow:0 14px 40px #0007}.badge{display:inline-grid;place-items:center;min-width:22px;height:22px;margin-left:6px;padding:0 6px;border-radius:99px;background:#1c1431;color:var(--mint);font-size:12px}
-    dialog{width:min(560px,calc(100% - 24px));max-height:88vh;padding:23px;border:1px solid var(--line);border-radius:24px;color:var(--ink);background:#17132b;box-shadow:0 28px 100px #000b}dialog::backdrop{background:#070610c9;backdrop-filter:blur(5px)}.dialog-head{display:flex;justify-content:space-between;align-items:center;gap:12px}.dialog-head h2{margin:0}.close{width:38px;height:38px;border:1px solid var(--line);border-radius:50%;background:transparent;color:var(--ink);font-size:20px}.bag-list{display:grid;gap:10px;margin:17px 0}.bag-line{display:flex;justify-content:space-between;gap:12px;padding:12px;border:1px solid var(--line);border-radius:13px;background:#211a38}.bag-line small{display:block;color:var(--muted)}.bag-total{display:flex;justify-content:space-between;padding-top:13px;border-top:1px solid var(--line);font-weight:700}.checkout-warning{margin:14px 0;padding:14px;border:1px solid #d7ba8355;border-radius:14px;background:#d7ba830b;color:var(--muted);font-size:13px}.dialog-actions{display:flex;gap:10px}.dialog-actions>*{flex:1}
+    dialog{width:min(650px,calc(100% - 24px));max-height:88vh;overflow:auto;padding:23px;border:1px solid var(--line);border-radius:24px;color:var(--ink);background:#17132b;box-shadow:0 28px 100px #000b}dialog::backdrop{background:#070610c9;backdrop-filter:blur(5px)}.dialog-head{display:flex;justify-content:space-between;align-items:center;gap:12px}.dialog-head h2{margin:0}.close{width:38px;height:38px;border:1px solid var(--line);border-radius:50%;background:transparent;color:var(--ink);font-size:20px}.bag-list{display:grid;gap:10px;margin:17px 0}.bag-line{display:flex;justify-content:space-between;gap:12px;padding:12px;border:1px solid var(--line);border-radius:13px;background:#211a38}.bag-line small{display:block;color:var(--muted)}.bag-total{display:flex;justify-content:space-between;padding-top:13px;border-top:1px solid var(--line);font-weight:700}.checkout-warning{margin:14px 0;padding:14px;border:1px solid #d7ba8355;border-radius:14px;background:#d7ba830b;color:var(--muted);font-size:13px}.dialog-actions{display:flex;gap:10px}.dialog-actions>*{flex:1}
+    .checkout-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px;margin:17px 0}.field{display:grid;gap:5px}.field.full{grid-column:1/-1}.field label{font-size:12px;color:var(--muted)}.field input,.field select{width:100%;min-width:0;padding:11px 12px;border:1px solid var(--line);border-radius:11px;color:var(--ink);background:#211a38;font:inherit}.field select option{background:#211a38}.quote-box{padding:12px;border:1px solid var(--line);border-radius:12px;margin:12px 0}.quote-box select{width:100%;padding:11px;border-radius:10px;background:#211a38;color:var(--ink);border:1px solid var(--line)}.quantity{display:flex;align-items:center;gap:10px}.quantity button{width:28px;height:28px;border-radius:50%;border:1px solid var(--line);background:#30274a;color:var(--ink);cursor:pointer}.mode-note{margin-top:10px;color:var(--muted);font-size:12px}
     @media(max-width:900px){.hero{grid-template-columns:1fr;gap:28px;padding-top:60px}.hero-art{min-height:300px}.capabilities,.flow{grid-template-columns:repeat(2,minmax(0,1fr))}}
-    @media(max-width:600px){.wrap{width:calc(100% - 28px)}.nav{min-height:62px}.navlinks{gap:12px;font-size:12px}.navlinks a:nth-child(2){display:none}.hero{padding:48px 0 35px}.hero-art{min-height:260px}.grid,.partner-grid{grid-template-columns:1fr}.capabilities,.flow{grid-template-columns:1fr}.section-head{display:block}.notice{grid-template-columns:1fr}.notice .button{justify-self:start}.bag{right:12px;bottom:12px}.dialog-actions{flex-direction:column}}
+    @media(max-width:600px){.checkout-fields{grid-template-columns:1fr}.field.full{grid-column:auto}.wrap{width:calc(100% - 28px)}.nav{min-height:62px}.navlinks{gap:12px;font-size:12px}.navlinks a:nth-child(2){display:none}.hero{padding:48px 0 35px}.hero-art{min-height:260px}.grid,.partner-grid{grid-template-columns:1fr}.capabilities,.flow{grid-template-columns:1fr}.section-head{display:block}.notice{grid-template-columns:1fr}.notice .button{justify-self:start}.bag{right:12px;bottom:12px}.dialog-actions{flex-direction:column}}
   </style>
 </head>
 <body>
@@ -41,15 +42,15 @@
   <section class="wrap" id="capabilities">
     <div class="section-head"><div><div class="eyebrow">SKILL CAPABILITIES</div><h2>One workflow, four clear stages.</h2></div></div>
     <div class="capabilities">
-      <article class="cap"><small>01 · DISCOVER</small><h3>Search CJ products</h3><p>Pull a small live product sample from CJ’s catalog and prepare listing-ready product cards.</p><span class="state"><i class="dot"></i> Connected</span></article>
-      <article class="cap"><small>02 · PRICE</small><h3>Show LUMORA retail</h3><p>Apply the current 40% markup in the server response. The storefront never receives supplier cost.</p><span class="state"><i class="dot"></i> Retail-only output</span></article>
+      <article class="cap"><small>01 · DISCOVER</small><h3>Search CJ products</h3><p>Show selected CJ products with live options, images and listing-ready retail prices.</p><span class="state"><i class="dot"></i> Connected</span></article>
+      <article class="cap"><small>02 · PRICE</small><h3>Show LUMORA retail</h3><p>The server calculates a 40% retail markup. Supplier product cost stays private.</p><span class="state"><i class="dot"></i> Retail-only output</span></article>
       <article class="cap"><small>03 · DELIVER</small><h3>Estimate shipping</h3><p>Use CJ freight estimates when a destination, postal code and valid product variant are supplied.</p><span class="state"><i class="dot"></i> Quote API connected</span></article>
-      <article class="cap"><small>04 · FULFILL</small><h3>Pay and place with CJ</h3><p>CJ documents order creation and account-balance payment. LUMORA’s paid-order handoff is being connected.</p><span class="state pending"><i class="dot"></i> Checkout setup pending</span></article>
+      <article class="cap"><small>04 · FULFILL</small><h3>Pay and place with CJ</h3><p>CJ documents order creation and account-balance payment. The PayPal-to-CJ order handoff is ready for sandbox credentials.</p><span class="state pending"><i class="dot"></i> Waiting for merchant credentials</span></article>
     </div>
   </section>
   <section class="wrap" id="cj-demo">
     <div class="section-head"><div><div class="eyebrow">LIVE CJ CATALOG SAMPLE</div><h2>Product discovery demo</h2></div><span class="status">Retail prices · USD</span></div>
-    <p class="section-intro">These sample products are retrieved by LUMORA’s server from CJ. Displayed prices are LUMORA retail prices with the current 40% markup. Shipping and taxes are calculated separately.</p>
+    <p class="section-intro">Products, images, available options and retail prices are fetched through LUMORA’s CJ API. The 40% markup is server-side. Delivery is quoted at checkout.</p>
     <p id="demo-status" class="status" role="status">Loading selected CJ products…</p>
     <div id="product-grid" class="grid"></div>
   </section>
@@ -59,11 +60,11 @@
       <article><h3>Customer chooses a product</h3><p>Select a CJ item, variant and quantity. LUMORA shows the retail total and destination shipping quote.</p></article>
       <article><h3>Customer pays LUMORA</h3><p>PayPal collects the customer’s retail payment. A verified payment is the trigger for supplier fulfillment.</p></article>
       <article><h3>LUMORA creates the CJ order</h3><p>The server submits the selected variant and delivery details to CJ using the private API key.</p></article>
-      <article><h3>CJ ships the order</h3><p>The supplier cost and freight are paid from the LUMORA CJ account balance; tracking is then linked to the customer order.</p></article>
+      <article><h3>CJ ships the order</h3><p>After PayPal completes, LUMORA creates and pays the CJ order from the CJ wallet. CJ then processes the shipment.</p></article>
     </div>
   </section>
   <section class="wrap">
-    <div class="notice"><div><h3>Why checkout is not live yet</h3><p>CJ order APIs are available, but LUMORA’s checkout endpoint is currently disabled and has no PayPal merchant credentials configured. No payment or CJ order is submitted from this demo. PayPal setup and the CJ order handoff must be completed before sales are enabled.</p></div><a class="button" href="https://developers.cjdropshipping.com/en/api/api2/api/shopping_new.html" target="_blank" rel="noopener noreferrer">CJ order API docs ↗</a></div>
+    <div class="notice"><div><h3>Why checkout is not live yet</h3><p>The flow is connected in code, but it stays disabled until PayPal merchant credentials are installed. Sandbox mode creates simulated CJ orders; live mode can charge the CJ wallet only when a per-order supplier spending limit is configured. No supplier cost is sent to the storefront.</p></div><a class="button" href="https://developers.cjdropshipping.com/en/api/api2/api/shopping_new.html" target="_blank" rel="noopener noreferrer">CJ order API docs ↗</a></div>
   </section>
   <section class="wrap" id="partners">
     <div class="section-head"><div><div class="eyebrow">OFFICIAL CJ LINKS</div><h2>Explore CJ directly</h2></div></div>
@@ -75,71 +76,137 @@
   </section>
 </main>
 <button class="button primary bag" id="openBag" type="button">Shopping bag <span class="badge" id="bagCount">0</span></button>
-<dialog id="bagDialog"><div class="dialog-head"><h2>Your demo bag</h2><button class="close" id="closeBag" aria-label="Close shopping bag">×</button></div><div class="bag-list" id="bagList"></div><div class="bag-total"><span>Retail subtotal</span><span id="bagSubtotal">$0.00</span></div><div class="checkout-warning">Checkout is not active yet. The PayPal merchant connection and verified-payment-to-CJ order flow must be configured first. This demo bag does not create a customer order or charge the CJ account.</div><div class="dialog-actions"><button class="button" id="continueBrowse" type="button">Continue browsing</button><button class="button primary" type="button" disabled>Pay with PayPal · setup pending</button></div></dialog>
+<dialog id="bagDialog"><form id="checkoutForm"><div class="dialog-head"><h2>Your shopping bag</h2><button class="close" id="closeBag" type="button" aria-label="Close shopping bag">×</button></div><div class="bag-list" id="bagList"></div><div class="bag-total"><span>Retail subtotal</span><span id="bagSubtotal">$0.00</span></div><div class="checkout-fields">
+<div class="field full"><label for="shipName">Full name</label><input id="shipName" name="name" autocomplete="name" required maxlength="120"></div>
+<div class="field"><label for="shipCountry">Country</label><select id="shipCountry" name="countryCode" required><option value="">Choose country</option><option value="US">United States</option><option value="CA">Canada</option><option value="GB">United Kingdom</option><option value="AU">Australia</option><option value="NZ">New Zealand</option><option value="DE">Germany</option><option value="FR">France</option><option value="JP">Japan</option><option value="KR">South Korea</option><option value="TW">Taiwan</option><option value="SG">Singapore</option><option value="MY">Malaysia</option></select></div>
+<div class="field"><label for="shipRegion">State / province / region</label><input id="shipRegion" name="region" autocomplete="address-level1" required maxlength="80"></div>
+<div class="field"><label for="shipCity">City</label><input id="shipCity" name="city" autocomplete="address-level2" required maxlength="80"></div>
+<div class="field"><label for="shipPostal">Postal code</label><input id="shipPostal" name="postalCode" autocomplete="postal-code" required maxlength="30"></div>
+<div class="field full"><label for="shipAddress">Address line 1</label><input id="shipAddress" name="line1" autocomplete="address-line1" required maxlength="200"></div>
+<div class="field full"><label for="shipAddress2">Address line 2 (optional)</label><input id="shipAddress2" name="line2" autocomplete="address-line2" maxlength="200"></div>
+<div class="field"><label for="phonePrefix">Phone country code</label><input id="phonePrefix" name="phoneCountryCode" inputmode="numeric" value="1" required maxlength="3"></div>
+<div class="field"><label for="shipPhone">Phone number</label><input id="shipPhone" name="phoneNationalNumber" autocomplete="tel-national" inputmode="tel" required maxlength="14"></div>
+</div>
+<div id="quoteBox" class="quote-box" hidden><label for="shippingMethod">Delivery method and charge</label><select id="shippingMethod" required></select><p id="checkoutSummary" class="mode-note"></p></div>
+<div id="checkoutMessage" class="checkout-warning" role="status">Choose a product option, enter delivery details, then get a CJ delivery quote.</div>
+<p class="mode-note">Your delivery details are sent to CJ to quote shipping and fulfill the order. PayPal handles customer payment. Supplier product costs remain private.</p>
+<div class="dialog-actions"><button class="button" id="continueBrowse" type="button">Continue shopping</button><button class="button" id="quoteButton" type="button">Get delivery options</button><button class="button primary" id="payButton" type="submit" disabled>Pay with PayPal</button></div></form></dialog>
 <footer><div class="wrap footer-row"><span>© LUMORA · CJ Commerce Skill Demo</span><a href="/">Back to LUMORA</a></div></footer>
 <script>
 (function(){
-  const selected=['CJWY2067688','CJWY1907219','CJWY1617806'];
-  const grid=document.getElementById('product-grid');
-  const status=document.getElementById('demo-status');
-  const apiStatus=document.getElementById('api-status');
-  const bagDialog=document.getElementById('bagDialog');
-  const bag=new Map();
+  const catalog=[
+    {pid:'2503010922151626000',label:'Pleated Cloud Crossbody Bag',category:'BAGS'},
+    {pid:'1412274952509460480',label:'Soft PU Everyday Tote',category:'BAGS'},
+    {pid:'1805165583710179328',label:'Everyday Striped Hoodie',category:'APPAREL'},
+    {pid:'1409031234352451584',label:'Nordic Flower Vase',category:'HOME'},
+    {pid:'2027654017032966146',label:'Modern USB Desk Lamp',category:'HOME'}
+  ];
+  const grid=document.getElementById('product-grid'),status=document.getElementById('demo-status'),apiStatus=document.getElementById('api-status'),bagDialog=document.getElementById('bagDialog'),bag=new Map();
+  let paymentReady=false,mode='sandbox',quoteData=null;
   const money=n=>new Intl.NumberFormat('en-US',{style:'currency',currency:'USD'}).format(Number(n)||0);
+  const countryNames={US:'United States',CA:'Canada',GB:'United Kingdom',AU:'Australia',NZ:'New Zealand',DE:'Germany',FR:'France',JP:'Japan',KR:'South Korea',TW:'Taiwan',SG:'Singapore',MY:'Malaysia'};
+  const items=()=>[...bag.values()].map(({pid,vid,quantity})=>({pid,vid,quantity}));
+  function address(){const a=Object.fromEntries(new FormData(document.getElementById('checkoutForm')).entries());a.country=countryNames[a.countryCode]||'';return a}
   function renderBag(){
-    const list=document.getElementById('bagList');
-    list.replaceChildren();
-    let count=0,total=0;
-    for(const item of bag.values()){
+    const list=document.getElementById('bagList');list.replaceChildren();let count=0,total=0;
+    for(const [key,item] of bag){
       count+=item.quantity;total+=item.price*item.quantity;
       const row=document.createElement('div');row.className='bag-line';
-      const name=document.createElement('div');name.textContent=item.name;
-      const meta=document.createElement('small');meta.textContent='Quantity '+item.quantity+' · '+money(item.price)+' each';name.append(meta);
-      const sum=document.createElement('strong');sum.textContent=money(item.price*item.quantity);
-      row.append(name,sum);list.append(row);
+      const detail=document.createElement('div');detail.textContent=item.name+' · '+item.option;
+      const unit=document.createElement('small');unit.textContent=money(item.price)+' each';detail.append(unit);
+      const controls=document.createElement('div');controls.className='quantity';
+      const minus=document.createElement('button');minus.type='button';minus.textContent='−';minus.setAttribute('aria-label','Remove one');
+      minus.addEventListener('click',()=>{if(item.quantity<=1)bag.delete(key);else item.quantity--;quoteData=null;renderBag()});
+      const qty=document.createElement('span');qty.textContent=String(item.quantity);
+      const plus=document.createElement('button');plus.type='button';plus.textContent='+';plus.setAttribute('aria-label','Add one');
+      plus.addEventListener('click',()=>{if(item.quantity<5)item.quantity++;quoteData=null;renderBag()});
+      controls.append(minus,qty,plus);row.append(detail,controls);list.append(row);
     }
     if(!count){const empty=document.createElement('p');empty.className='section-intro';empty.textContent='Your bag is empty.';list.append(empty)}
-    document.getElementById('bagCount').textContent=String(count);
-    document.getElementById('bagSubtotal').textContent=money(total);
+    document.getElementById('bagCount').textContent=String(count);document.getElementById('bagSubtotal').textContent=money(total);
+    if(!count){quoteData=null;document.getElementById('quoteBox').hidden=true}updateCheckout();
   }
+  function updateCheckout(){const pay=document.getElementById('payButton');pay.disabled=!paymentReady||bag.size===0||!quoteData;pay.textContent=mode==='live'?'Pay securely with PayPal':'Continue to PayPal sandbox'}
   document.getElementById('openBag').addEventListener('click',()=>bagDialog.showModal());
   document.getElementById('closeBag').addEventListener('click',()=>bagDialog.close());
   document.getElementById('continueBrowse').addEventListener('click',()=>bagDialog.close());
   bagDialog.addEventListener('click',event=>{if(event.target===bagDialog)bagDialog.close()});
-  async function load(){
+  document.getElementById('shippingMethod').addEventListener('change',event=>{
+    const charge=Number(event.target.selectedOptions[0]?.dataset.price||0),subtotal=[...bag.values()].reduce((sum,x)=>sum+x.price*x.quantity,0);
+    document.getElementById('checkoutSummary').textContent='Retail subtotal '+money(subtotal)+' · delivery '+money(charge)+' · total '+money(subtotal+charge);updateCheckout();
+  });
+  for(const id of ['shipCountry','shipPostal','shipAddress','shipAddress2','shipRegion','shipCity','shipName','shipPhone','phonePrefix'])for(const eventName of ['input','change'])document.getElementById(id).addEventListener(eventName,()=>{quoteData=null;document.getElementById('quoteBox').hidden=true;updateCheckout()});
+  document.getElementById('quoteButton').addEventListener('click',async()=>{
+    const message=document.getElementById('checkoutMessage'),button=document.getElementById('quoteButton'),form=document.getElementById('checkoutForm');
+    if(!bag.size){message.textContent='Add at least one product before checkout.';return}if(!form.reportValidity())return;
+    button.disabled=true;message.textContent='Checking available delivery methods…';
     try{
-      const response=await fetch('/api/cj/products?q=hoodie',{headers:{Accept:'application/json'},cache:'no-store'});
-      if(!response.ok)throw new Error('Catalog unavailable');
-      const data=await response.json();
-      if(!data.ok||!Array.isArray(data.products))throw new Error('Invalid catalog response');
-      const products=selected.map(sku=>data.products.find(item=>item.sku===sku)).filter(Boolean);
-      if(!products.length)throw new Error('No sample products returned');
-      for(const product of products){
-        const card=document.createElement('article');card.className='card';
-        const image=document.createElement('img');image.className='product-image';image.src=product.image;image.alt=product.name;image.loading='lazy';
-        const info=document.createElement('div');info.className='product-info';
-        const tag=document.createElement('span');tag.className='product-tag';tag.textContent=product.category||'CJ PRODUCT';
-        const name=document.createElement('h3');name.textContent=product.name;
-        const row=document.createElement('div');row.className='retail-row';
-        const price=document.createElement('strong');price.className='retail';price.textContent=money(product.retailPriceUsd);
-        const label=document.createElement('span');label.className='retail-label';label.textContent='LUMORA retail';
-        row.append(price,label);
-        const actions=document.createElement('div');actions.className='card-actions';
-        const add=document.createElement('button');add.className='button primary';add.type='button';add.textContent='Add to demo bag';
-        add.addEventListener('click',()=>{const old=bag.get(product.id);bag.set(product.id,{name:product.name,price:Number(product.retailPriceUsd),quantity:(old?.quantity||0)+1});renderBag();add.textContent='Added ✓';setTimeout(()=>add.textContent='Add to demo bag',1000)});
-        const view=document.createElement('a');view.className='button';view.href='https://www.cjdropshipping.com/ouroffers?token=c64e9126-6f1e-436f-8622-9147b109f4e4';view.target='_blank';view.rel='sponsored noopener noreferrer';view.textContent='Explore CJ ↗';
-        actions.append(add,view);info.append(tag,name,row,actions);card.append(image,info);grid.append(card);
-      }
-      status.textContent='Live CJ API · '+products.length+' selected products · retail prices only';
-      apiStatus.textContent='CJ product search is live · 40% retail markup applied server-side';
-    }catch(error){
-      status.textContent='CJ product data could not be loaded. Please try again later.';
-      apiStatus.textContent='CJ product catalog is temporarily unavailable';
-      const retry=document.createElement('button');retry.className='button';retry.type='button';retry.textContent='Retry';
-      retry.addEventListener('click',()=>{grid.replaceChildren();status.textContent='Retrying CJ product search…';load()});grid.append(retry);
-    }
+      const response=await fetch('/api/cj/checkout',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'quote',items:items(),address:address()})}),result=await response.json();
+      if(!response.ok||!result.ok)throw Error(result.error||'Delivery quote unavailable');
+      const selector=document.getElementById('shippingMethod');selector.replaceChildren();
+      for(const method of result.methods||[]){const option=document.createElement('option');option.value=method.name;option.dataset.price=String(method.price);option.textContent=method.name+' · '+money(method.price)+(method.days?' · '+method.days:'');selector.append(option)}
+      if(!selector.options.length)throw Error('CJ returned no delivery method for this destination.');
+      quoteData={countryCode:address().countryCode};document.getElementById('quoteBox').hidden=false;selector.dispatchEvent(new Event('change'));message.textContent='Delivery methods updated. Choose one and continue to PayPal.';
+    }catch(error){quoteData=null;document.getElementById('quoteBox').hidden=true;message.textContent=error.message||'Could not get delivery options.'}
+    finally{button.disabled=false;updateCheckout()}
+  });
+  document.getElementById('checkoutForm').addEventListener('submit',async event=>{
+    event.preventDefault();if(!paymentReady){document.getElementById('checkoutMessage').textContent='PayPal merchant credentials are not set up yet.';return}
+    if(!quoteData||!bag.size){document.getElementById('checkoutMessage').textContent='Get a current delivery quote first.';return}
+    const button=document.getElementById('payButton'),message=document.getElementById('checkoutMessage');button.disabled=true;message.textContent='Preparing secure PayPal checkout…';
+    try{
+      const response=await fetch('/api/cj/checkout',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'create',items:items(),address:address(),logisticName:document.getElementById('shippingMethod').value})}),result=await response.json();
+      if(!response.ok||!result.ok)throw Error(result.error||'Could not start PayPal checkout');window.location.assign(result.approvalUrl);
+    }catch(error){message.textContent=error.message||'Could not start checkout.';button.disabled=false}
+  });
+  async function loadStatus(){
+    try{
+      const response=await fetch('/api/cj/checkout?action=status',{cache:'no-store'}),result=await response.json();paymentReady=!!result.ready;mode=result.mode||'sandbox';updateCheckout();
+      if(paymentReady){apiStatus.textContent=mode==='live'?'PayPal live · CJ orders have a per-order spend limit':'PayPal sandbox · CJ simulated fulfillment only';document.getElementById('checkoutMessage').textContent=mode==='live'?'Live checkout is ready. CJ supplier spending is limited per order.':'Sandbox checkout is ready. Orders are simulated; no supplier charges or shipments occur.'}
+      else apiStatus.textContent='CJ product API live · PayPal checkout setup is still required';
+    }catch{apiStatus.textContent='CJ products are live · payment readiness could not be checked'}
   }
-  renderBag();load();
+  async function loadProduct(entry){
+    const response=await fetch('/api/cj/product-detail?pid='+encodeURIComponent(entry.pid),{headers:{Accept:'application/json'},cache:'no-store'});
+    if(!response.ok)throw Error('A selected CJ product could not be loaded');const data=await response.json();
+    if(!data.ok||!data.product)throw Error('A selected CJ product could not be loaded');return {...data.product,label:entry.label,category:entry.category};
+  }
+  function cardFor(product){
+    const card=document.createElement('article');card.className='card';
+    const image=document.createElement('img');image.className='product-image';image.src=product.image;image.alt=product.label;image.loading='lazy';
+    const info=document.createElement('div');info.className='product-info';
+    const tag=document.createElement('span');tag.className='product-tag';tag.textContent=product.category;
+    const name=document.createElement('h3');name.textContent=product.label;
+    const row=document.createElement('div');row.className='retail-row';
+    const price=document.createElement('strong');price.className='retail';
+    const label=document.createElement('span');label.className='retail-label';label.textContent='LUMORA retail · USD';row.append(price,label);
+    const select=document.createElement('select');select.className='button';select.setAttribute('aria-label','Choose product option');select.style.cssText='width:100%;margin:0 0 12px';
+    const variants=(product.variants||[]).filter(v=>v.vid&&Number(v.retailPrice)>0);
+    for(const variant of variants){const option=document.createElement('option');option.value=variant.vid;option.textContent=(variant.option||'Standard option')+' · '+money(variant.retailPrice);select.append(option)}
+    const actions=document.createElement('div');actions.className='card-actions';
+    const add=document.createElement('button');add.className='button primary';add.type='button';add.textContent='Add to bag';add.disabled=!variants.length;
+    const selected=()=>variants.find(v=>v.vid===select.value),displayPrice=()=>{const v=selected();price.textContent=v?money(v.retailPrice):'Unavailable'};
+    select.addEventListener('change',displayPrice);displayPrice();
+    add.addEventListener('click',()=>{const v=selected();if(!v)return;const key=product.pid+'~'+v.vid,old=bag.get(key);bag.set(key,{pid:product.pid,vid:v.vid,name:product.label,option:v.option||'Standard',price:Number(v.retailPrice),quantity:Math.min(5,(old?.quantity||0)+1)});quoteData=null;document.getElementById('quoteBox').hidden=true;renderBag();add.textContent='Added ✓';setTimeout(()=>add.textContent='Add to bag',900)});
+    const photos=Array.isArray(product.images)?product.images:[];
+    if(photos.length>1){const thumbs=document.createElement('div');thumbs.style.cssText='display:flex;gap:7px;overflow:auto;margin:0 0 12px';photos.slice(0,6).forEach((src,index)=>{const thumb=document.createElement('button');thumb.type='button';thumb.className='button';thumb.style.cssText='padding:3px;min-width:48px;border-radius:10px';const img=document.createElement('img');img.src=src;img.alt=product.label+' photo '+(index+1);img.width=44;img.height=44;img.style.cssText='display:block;object-fit:cover;border-radius:7px';thumb.append(img);thumb.addEventListener('click',()=>{image.src=src});thumbs.append(thumb)});info.append(tag,name,row,select,thumbs,actions)}
+    else info.append(tag,name,row,select,actions);
+    actions.append(add);card.append(image,info);return card;
+  }
+  async function load(){status.textContent='Loading selected CJ products…';grid.replaceChildren();try{const products=await Promise.all(catalog.map(loadProduct));products.forEach(product=>grid.append(cardFor(product)));status.textContent='Live CJ product details · 5 selected products · retail prices only'}catch(error){status.textContent=error.message||'CJ product details are temporarily unavailable.'}}
+  async function handleReturn(){
+    const params=new URLSearchParams(location.search),state=params.get('paypal');
+    if(state==='cancel'){apiStatus.textContent='PayPal checkout was cancelled; no order was placed.';return}if(state!=='success')return;
+    const orderId=params.get('token');if(!orderId){apiStatus.textContent='PayPal returned without an order reference.';return}
+    apiStatus.textContent='Payment confirmed by PayPal · sending order to CJ…';
+    try{
+      const response=await fetch('/api/cj/checkout',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'capture',orderId})}),result=await response.json();
+      if(!response.ok||!result.ok)throw Error(result.error||'CJ fulfillment needs review');
+      apiStatus.textContent='Order complete · CJ order '+result.orderNumber;document.getElementById('checkoutMessage').textContent='Payment received. Your CJ supplier order is '+result.orderNumber+'.';
+    }catch(error){apiStatus.textContent=error.message||'Payment may have completed; the CJ order needs reconciliation.'}
+    finally{history.replaceState({},'',location.pathname+location.hash)}
+  }
+  renderBag();loadStatus();load();handleReturn();
 })();
 </script>
 </body>
