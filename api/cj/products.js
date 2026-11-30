@@ -65,7 +65,7 @@ export default async function handler(req, res) {
       name: item.nameEn,
       sku: item.sku,
       image: item.bigImage,
-      priceUsd: item.nowPrice ?? item.sellPrice,
+      retailPriceUsd: Math.round(Number(item.nowPrice ?? item.sellPrice) * 1.4 * 100) / 100,
       category: item.threeCategoryName ?? '',
       inventory: item.warehouseInventoryNum ?? null,
     }));
