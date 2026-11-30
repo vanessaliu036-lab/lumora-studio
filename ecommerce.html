@@ -27,14 +27,14 @@
   </style>
 </head>
 <body>
-<header class="top"><nav class="nav wrap" aria-label="Main navigation"><a class="logo" href="/">LUMORA</a><div class="navlinks"><a href="#capabilities">Skill overview</a><a href="/cj-store.html#shop">Handbag store · 10 styles</a><a href="#order-flow">Order flow</a><a href="#partners">CJ referral</a></div></nav></header>
+<header class="top"><nav class="nav wrap" aria-label="Main navigation"><a class="logo" href="/">LUMORA</a><div class="navlinks"><a href="#capabilities">Skill overview</a><a href="/cj-store.html#shop">Curated store · 30 styles</a><a href="#order-flow">Order flow</a><a href="#partners">CJ referral</a></div></nav></header>
 <main>
   <section class="hero wrap">
     <div>
       <div class="eyebrow">LUMORA · CROSS-BORDER COMMERCE SKILL</div>
       <h1>From product discovery<br>to a <span>connected order flow.</span></h1>
       <p class="lead">A practical demonstration of how an AI commerce skill can search CJ products, prepare a customer-facing listing, estimate delivery and route a paid order to the supplier.</p>
-      <div class="actions"><a class="button primary" href="/cj-store.html#shop">Browse the 10 handbag styles ↓</a><a class="button" href="#capabilities">See the commerce workflow</a></div>
+      <div class="actions"><a class="button primary" href="/cj-store.html#shop">Explore all 30 styles ↓</a><a class="button" href="#capabilities">See the commerce workflow</a></div>
       <div class="status" style="margin-top:22px"><span class="dot"></span><span id="api-status">Connecting to the CJ product catalog…</span></div>
     </div>
     <div class="hero-art" aria-label="Cross-border commerce workflow illustration"><div class="art-label">DISCOVER · PRICE · SHIP · FULFILL</div><div class="art-product" aria-hidden="true">✦</div><div class="art-foot"><span>AI-assisted product operations</span><span>Live API demo</span></div></div>
@@ -45,17 +45,17 @@
       <article class="cap"><small>01 · DISCOVER</small><h3>Search CJ products</h3><p>Show selected CJ products with live options, images and listing-ready retail prices.</p><span class="state"><i class="dot"></i> Connected</span></article>
       <article class="cap"><small>02 · PRICE</small><h3>Show LUMORA retail</h3><p>The server calculates a 40% retail markup. Supplier product cost stays private.</p><span class="state"><i class="dot"></i> Retail-only output</span></article>
       <article class="cap"><small>03 · DELIVER</small><h3>Estimate shipping</h3><p>Use CJ freight estimates when a destination, postal code and valid product variant are supplied.</p><span class="state"><i class="dot"></i> Quote API connected</span></article>
-      <article class="cap"><small>04 · FULFILL</small><h3>Pay and place with CJ</h3><p>CJ documents order creation and account-balance payment. CJ can create supplier orders and pay them from the CJ wallet. Each handbag still needs its real CJ product ID and variant ID before this catalog can send its purchases for fulfillment.</p><span class="state pending"><i class="dot"></i> Waiting for merchant credentials</span></article>
+      <article class="cap"><small>04 · FULFILL</small><h3>Pay and place with CJ</h3><p>CJ documents order creation and account-balance payment. CJ can create supplier orders and pay them from the CJ wallet. The twenty new shoe and outerwear styles now use verified CJ product IDs and live variant details for selection. The ten original handbags remain display-only until their exact CJ products are matched. Checkout is still not connected.</p><span class="state pending"><i class="dot"></i> Waiting for merchant credentials</span></article>
     </div>
   </section>
   <section class="wrap" id="cj-demo">
-    <div class="section-head"><div><div class="eyebrow">LUMORA HANDBAG EDIT</div><h2>Ten curated styles. Full product galleries.</h2></div></div>
-    <p class="section-intro">The original ten handbag listings are still available in the dedicated storefront, with product photos, detail views, retail pricing and a shopping bag.</p>
-    <div class="notice"><div><h3>Open the 10-style handbag store</h3><p>Browse all ten bags and tap any product to see its full image gallery and options.</p></div><a class="button primary" href="/cj-store.html#shop">View all 10 handbags ↗</a></div>
+    <div class="section-head"><div><div class="eyebrow">LUMORA HANDBAG EDIT</div><h2>30 curated styles. Interactive product options.</h2></div></div>
+    <p class="section-intro">The original ten handbags remain, now joined by ten CJ shoes and ten women’s outerwear styles. CJ color/size options load in each product detail, update the gallery image, and recalculate LUMORA retail prices.</p>
+    <div class="notice"><div><h3>Explore the 30-style store</h3><p>Switch between handbags, shoes and women’s outerwear. Open a CJ product to select a color or style and size, then watch its image and retail price update.</p></div><a class="button primary" href="/cj-store.html#shop">Browse all 30 styles ↗</a></div>
   </section>  <section class="wrap" id="order-flow">
     <div class="section-head"><div><div class="eyebrow">THE ORDER LINK</div><h2>Customer payment first. CJ fulfillment next.</h2></div></div>
     <div class="flow">
-      <article><h3>Customer chooses a product</h3><p>Browse the ten handbags. Their local display IDs must be mapped to real CJ product and variant IDs before a purchase can be routed to fulfillment.</p></article>
+      <article><h3>Customer chooses a product</h3><p>Select a verified CJ shoe or outerwear variant; the ten original handbags stay display-only until mapped to supplier IDs. Checkout is not connected.</p></article>
       <article><h3>Customer pays LUMORA</h3><p>PayPal collects the customer’s retail payment. A verified payment is the trigger for supplier fulfillment.</p></article>
       <article><h3>LUMORA creates the CJ order</h3><p>Once mapped and paid, the server submits the real CJ variant and delivery details through the private CJ API.</p></article>
       <article><h3>CJ ships the order</h3><p>After PayPal completes, LUMORA creates and pays the CJ order from the CJ wallet. CJ then processes the shipment.</p></article>
