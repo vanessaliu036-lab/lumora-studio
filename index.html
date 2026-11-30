@@ -508,7 +508,21 @@
     .success{display:none;text-align:center;padding:40px 8px}
     .success.show{display:block}
     @media(max-width:1000px){
-      .nav-links{display:none}
+      .nav{gap:8px;padding:8px 10px 8px 14px}
+      .nav .logo{margin-right:auto;flex-shrink:1;min-width:0}
+      .nav .logo-image{width:clamp(76px,24vw,118px);height:36px}
+      .nav-toggle{display:block;flex:0 0 42px;order:3}
+      .nav .language-toggle{flex-shrink:0;padding:7px 8px}
+      .nav .btn{flex-shrink:0;white-space:nowrap}
+      .nav-links{display:none;position:absolute;top:calc(100% + 8px);left:0;right:0;max-height:calc(100dvh - 100px);max-height:calc(100vh - 100px);overflow-y:auto;overscroll-behavior:contain;padding:14px;border:1px solid var(--line);border-radius:22px;background:#17132e;box-shadow:0 16px 50px rgba(0,0,0,.4);white-space:normal;font-size:15px}
+      .nav-links.open{display:flex;flex-direction:column;gap:2px}
+      .nav-links> a,.nav-group>summary{display:block;padding:12px;border-radius:10px}
+      .nav-links .nav-menu{position:static;min-width:0;box-shadow:none;margin:0 0 5px;padding:4px 8px;background:rgba(255,255,255,.045)}
+      .nav-links .nav-menu a{display:block;padding:11px;overflow-wrap:anywhere}
+      .nav-toggle[aria-expanded="true"] span:nth-child(1){transform:translateY(6px) rotate(45deg)}
+      .nav-toggle[aria-expanded="true"] span:nth-child(2){opacity:0}
+      .nav-toggle[aria-expanded="true"] span:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
+      @supports(height:100dvh){.nav-links{max-height:calc(100dvh - 100px)}}
       .hero-grid,.problem-grid,.order-wrap{grid-template-columns:1fr}
       .visual{height:650px}
       .masonry{grid-template-columns:1fr 1fr;grid-auto-rows:auto}
@@ -3087,34 +3101,22 @@
     (() => {
       const toggle=document.querySelector('.nav-toggle');
       const menu=document.getElementById('primary-nav');
-      if(!toggle||!menu)return;
-      toggle.addEventListener('click',()=>{
-        const open=menu.classList.toggle('open');
+      const language=document.querySelector('.language-toggle');
+      const setMenu=open=>{
+        if(!toggle||!menu)return;
+        menu.classList.toggle('open',open);
         toggle.setAttribute('aria-expanded',String(open));
         toggle.setAttribute('aria-label',open?'Close menu':'Open menu');
-      });
-      menu.querySelectorAll('a').forEach(link=>link.addEventListener('click',()=>{
-        menu.classList.remove('open');toggle.setAttribute('aria-expanded','false');
-      }));
-      document.addEventListener('click',event=>{
-        if(!event.target.closest('.nav')){menu.querySelectorAll('details[open]').forEach(item=>item.open=false)}
-      });
-    })();
-  </script>
-<script>
-    (() => {
-      const toggle=document.querySelector('.nav-toggle');
-      const menu=document.getElementById('primary-nav');
-      const language=document.querySelector('.language-toggle');
+        if(!open)menu.querySelectorAll('details[open]').forEach(item=>item.open=false);
+      };
       if(toggle&&menu){
-        toggle.addEventListener('click',()=>{
-          const open=menu.classList.toggle('open');
-          toggle.setAttribute('aria-expanded',String(open));
-          toggle.setAttribute('aria-label',open?'Close menu':'Open menu');
-        });
-        menu.querySelectorAll('a').forEach(link=>link.addEventListener('click',()=>{
-          menu.classList.remove('open');toggle.setAttribute('aria-expanded','false');
-        }));
+        toggle.addEventListener('click',()=>setMenu(!menu.classList.contains('open')));
+        menu.querySelectorAll('a').forEach(link=>link.addEventListener('click',()=>setMenu(false)));
+        document.addEventListener('keydown',event=>{if(event.key==='Escape'&&menu.classList.contains('open')){setMenu(false);toggle.focus()}});
+        const mobile=window.matchMedia('(max-width:1000px)');
+        const reset=()=>setMenu(false);
+        if(mobile.addEventListener)mobile.addEventListener('change',reset);
+        else if(mobile.addListener)mobile.addListener(reset);
       }
       const applyLanguage=lang=>{
         document.documentElement.lang=lang==='zh'?'zh-Hant':'en';
@@ -3126,7 +3128,7 @@
       let languageChoice='en';try{languageChoice=localStorage.getItem('lumora-language')||'en'}catch{}
       applyLanguage(languageChoice);
       language?.addEventListener('click',()=>applyLanguage(document.documentElement.lang==='en'?'zh':'en'));
-      document.addEventListener('click',event=>{if(!event.target.closest('.nav'))menu?.querySelectorAll('details[open]').forEach(item=>item.open=false)});
+      document.addEventListener('click',event=>{if(!event.target.closest('.nav'))setMenu(false)});
     })();
   </script>
 </body>
