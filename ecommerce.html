@@ -49,7 +49,7 @@
     </div>
   </section>
   <section class="wrap" id="cj-demo">
-    <div class="section-head"><div><div class="eyebrow">LUMORA HANDBAG EDIT</div><h2>30 curated styles. Interactive product options.</h2></div></div>
+    <div class="section-head"><div><div class="eyebrow">CJ PRODUCT EDIT · 30 STYLES</div><h2>30 curated styles. Interactive product options.</h2></div></div>
     <p class="section-intro">The original ten handbags remain, now joined by ten CJ shoes and ten women’s outerwear styles. CJ color/size options load in each product detail, update the gallery image, and recalculate LUMORA retail prices.</p>
     <div class="notice"><div><h3>Explore the 30-style store</h3><p>Switch between handbags, shoes and women’s outerwear. Open a CJ product to select a color or style and size, then watch its image and retail price update.</p></div><a class="button primary" href="/cj-store.html#shop">Browse all 30 styles ↗</a></div>
   </section>  <section class="wrap" id="order-flow">
@@ -62,7 +62,7 @@
     </div>
   </section>
   <section class="wrap">
-    <div class="notice"><div><h3>Why checkout is not live yet</h3><p>CJ supports API order creation and wallet payment. The current ten handbag listings still use local display IDs and need CJ product/variant mapping; PayPal credentials are also not installed, so checkout remains disabled. Supplier product costs stay off the storefront.</p></div><a class="button" href="https://developers.cjdropshipping.com/en/api/api2/api/shopping_new.html" target="_blank" rel="noopener noreferrer">CJ order API docs ↗</a></div>
+    <div class="notice"><div><h3>Why checkout is not live yet</h3><p>CJ supports API order creation and wallet payment. The original ten handbags still need exact CJ product/variant mapping. The new shoe and outerwear items have live CJ detail and option data. PayPal is not configured, and checkout remains disabled. Supplier product costs stay off the storefront.</p></div><a class="button" href="https://developers.cjdropshipping.com/en/api/api2/api/shopping_new.html" target="_blank" rel="noopener noreferrer">CJ order API docs ↗</a></div>
   </section>
   <section class="wrap" id="partners">
     <div class="section-head"><div><div class="eyebrow">OFFICIAL CJ LINKS</div><h2>Explore CJ directly</h2></div></div>
@@ -97,7 +97,7 @@
     try{
       const response=await fetch('/api/cj/checkout?action=status',{cache:'no-store'}),result=await response.json();
       if(result.ready)apiStatus.textContent=result.mode==='live'?'PayPal live · CJ order payment has a per-order limit':'PayPal sandbox · CJ orders are simulated only';
-      else apiStatus.textContent='CJ catalog integration is separate from the 10-style handbag storefront · PayPal setup required';
+      else apiStatus.textContent='30-style CJ product demo · Checkout is not connected';
     }catch{apiStatus.textContent='CJ checkout readiness could not be checked'}
   }
   async function handleReturn(){
