@@ -45,17 +45,45 @@
     @media(max-width:620px){nav{top:10px}.logo{font-size:21px}.btn{min-height:42px;padding:0 15px;font-size:12px}.hero{padding-top:110px}h1{font-size:58px}section{padding:74px 0}.service,.step{min-height:0}.system-copy{padding:28px}.dashboard{min-height:455px;padding:16px}.dash-shell{inset:16px}.dash-stats{grid-template-columns:1fr}.stat:nth-child(3){display:none}.row{grid-template-columns:1.2fr .8fr}.row span:nth-child(3),.row span:nth-child(4){display:none}.browser-hero strong{font-size:32px}}
     @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
   </style>
-</head>
+<style>
+.top{position:static!important;z-index:auto!important;border:0!important;background:transparent!important;backdrop-filter:none!important}
+.top .nav{position:fixed;top:18px;left:50%;transform:translateX(-50%);width:min(1580px,calc(100% - 28px));z-index:100;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:12px 14px 12px 20px;background:rgba(11,9,28,.94);border:1px solid var(--line);border-radius:999px;backdrop-filter:blur(22px);box-shadow:0 16px 60px #0007}
+.top .logo{display:inline-flex;align-items:center;flex:0 0 auto;line-height:0}.top .logo-image{display:block;width:118px;height:42px;object-fit:contain;filter:drop-shadow(0 0 10px #ffffff33)}
+.top .nav-links{display:flex;flex:1;min-width:0;align-items:center;justify-content:center;gap:clamp(10px,1.1vw,18px);color:var(--muted);font-size:13px;white-space:nowrap}.top .nav-links>.nav-group,.top .nav-links>a{flex:0 0 auto}.top .nav-links a:hover,.top .nav-group[open]>summary{color:white}
+.top .nav-group{position:relative}.top .nav-group summary{cursor:pointer;list-style:none}.top .nav-group summary::-webkit-details-marker{display:none}.top .nav-group summary:after{content:"⌄";margin-left:5px;opacity:.75}
+.top .nav-menu{position:absolute;top:calc(100% + 18px);left:-16px;min-width:210px;padding:10px;border:1px solid var(--line);border-radius:18px;background:rgba(17,14,39,.98);box-shadow:0 14px 40px #0008;display:grid;gap:2px;z-index:101}.top .nav-menu a{padding:9px 11px;border-radius:10px;text-decoration:none}.top .nav-menu a:hover{background:#ffffff14}
+.top .nav-toggle{display:none;background:transparent;color:white;border:1px solid var(--line);border-radius:50%;width:42px;height:42px;padding:10px;cursor:pointer;flex:0 0 42px}.top .nav-toggle span{display:block;height:2px;background:white;margin:4px 0;transition:.2s}
+.top .language-toggle{background:transparent;border:1px solid var(--line);border-radius:999px;color:var(--muted);padding:7px 10px;cursor:pointer;font-size:11px;white-space:nowrap;flex:0 0 auto}.top .language-divider{opacity:.35;margin:0 5px}.top .lang-next{opacity:.55}.top .nav-cta{flex:0 0 auto;white-space:nowrap}
+@media(max-width:1450px){.top .nav{gap:8px;padding:8px 10px 8px 14px}.top .nav .logo{margin-right:auto}.top .nav .logo-image{width:clamp(76px,24vw,118px);height:36px}.top .nav-toggle{display:block;order:4}.top .nav .language-toggle{order:3;padding:7px 8px}.top .nav-cta{display:none}.top .nav-links{display:none;position:absolute;top:calc(100% + 8px);left:0;right:0;max-height:calc(100dvh - 100px);overflow-y:auto;padding:14px;border:1px solid var(--line);border-radius:22px;background:#17132efc;box-shadow:0 16px 50px #0008;white-space:normal;font-size:15px}.top .nav-links.open{display:flex;flex-direction:column;align-items:stretch;gap:2px}.top .nav-links>a,.top .nav-group>summary{display:block;padding:12px;border-radius:10px}.top .nav-links .nav-menu{position:static;min-width:0;box-shadow:none;margin:0 0 5px;padding:4px 8px;background:#ffffff0b}.top .nav-links .nav-menu a{display:block;padding:11px;overflow-wrap:anywhere}.top .nav-links .nav-menu a:hover{background:#ffffff14}}
+@media(max-width:650px){.top .nav{top:10px;gap:7px}.top .nav .logo-image{width:86px;height:32px}.top .nav-toggle{width:38px;height:38px;flex-basis:38px}.top .nav .language-toggle{font-size:10px;padding:6px 7px}.top .nav-links{max-height:calc(100dvh - 80px)}}
+@media(prefers-reduced-motion:reduce){.top .nav-toggle span{transition:none}}
+</style><style>
+.top{position:static!important;z-index:auto!important;border:0!important;background:transparent!important;backdrop-filter:none!important}
+.top .nav{position:fixed;top:18px;left:50%;transform:translateX(-50%);width:min(1580px,calc(100% - 28px));z-index:100;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:12px 14px 12px 20px;background:rgba(11,9,28,.94);border:1px solid var(--line);border-radius:999px;backdrop-filter:blur(22px);box-shadow:0 16px 60px #0007}
+.top .logo{display:inline-flex;align-items:center;flex:0 0 auto;line-height:0}.top .logo-image{display:block;width:118px;height:42px;object-fit:contain;filter:drop-shadow(0 0 10px #ffffff33)}
+.top .nav-links{display:flex;flex:1;min-width:0;align-items:center;justify-content:center;gap:clamp(10px,1.1vw,18px);color:var(--muted);font-size:13px;white-space:nowrap}.top .nav-links>.nav-group,.top .nav-links>a{flex:0 0 auto}.top .nav-links a:hover,.top .nav-group[open]>summary{color:white}
+.top .nav-group{position:relative}.top .nav-group summary{cursor:pointer;list-style:none}.top .nav-group summary::-webkit-details-marker{display:none}.top .nav-group summary:after{content:"⌄";margin-left:5px;opacity:.75}
+.top .nav-menu{position:absolute;top:calc(100% + 18px);left:-16px;min-width:210px;padding:10px;border:1px solid var(--line);border-radius:18px;background:rgba(17,14,39,.98);box-shadow:0 14px 40px #0008;display:grid;gap:2px;z-index:101}.top .nav-menu a{padding:9px 11px;border-radius:10px;text-decoration:none}.top .nav-menu a:hover{background:#ffffff14}
+.top .nav-toggle{display:none;background:transparent;color:white;border:1px solid var(--line);border-radius:50%;width:42px;height:42px;padding:10px;cursor:pointer;flex:0 0 42px}.top .nav-toggle span{display:block;height:2px;background:white;margin:4px 0;transition:.2s}
+.top .language-toggle{background:transparent;border:1px solid var(--line);border-radius:999px;color:var(--muted);padding:7px 10px;cursor:pointer;font-size:11px;white-space:nowrap;flex:0 0 auto}.top .language-divider{opacity:.35;margin:0 5px}.top .lang-next{opacity:.55}.top .nav-cta{flex:0 0 auto;white-space:nowrap}
+@media(max-width:1450px){.top .nav{gap:8px;padding:8px 10px 8px 14px}.top .nav .logo{margin-right:auto}.top .nav .logo-image{width:clamp(76px,24vw,118px);height:36px}.top .nav-toggle{display:block;order:4}.top .nav .language-toggle{order:3;padding:7px 8px}.top .nav-cta{display:none}.top .nav-links{display:none;position:absolute;top:calc(100% + 8px);left:0;right:0;max-height:calc(100dvh - 100px);overflow-y:auto;padding:14px;border:1px solid var(--line);border-radius:22px;background:#17132efc;box-shadow:0 16px 50px #0008;white-space:normal;font-size:15px}.top .nav-links.open{display:flex;flex-direction:column;align-items:stretch;gap:2px}.top .nav-links>a,.top .nav-group>summary{display:block;padding:12px;border-radius:10px}.top .nav-links .nav-menu{position:static;min-width:0;box-shadow:none;margin:0 0 5px;padding:4px 8px;background:#ffffff0b}.top .nav-links .nav-menu a{display:block;padding:11px;overflow-wrap:anywhere}.top .nav-links .nav-menu a:hover{background:#ffffff14}}
+@media(max-width:650px){.top .nav{top:10px;gap:7px}.top .nav .logo-image{width:86px;height:32px}.top .nav-toggle{width:38px;height:38px;flex-basis:38px}.top .nav .language-toggle{font-size:10px;padding:6px 7px}.top .nav-links{max-height:calc(100dvh - 80px)}}
+@media(prefers-reduced-motion:reduce){.top .nav-toggle span{transition:none}}
+</style></head>
 <body>
-  <nav>
-    <a class="logo" href="index.html#top" aria-label="Lumora home"><img class="logo-image" src="lumora-logo.png" alt="Lumora" /></a>
-    <div class="nav-actions">
-      <div class="nav-links">
-        <a href="index.html#why">Why Lumora</a><a href="index.html#process">How It Works</a><a href="index.html#gallery">Personal</a><a href="index.html#brand-campaign">Branding</a><a href="index.html#pricing">Pricing</a><a href="index.html#faq">FAQ</a><a href="index.html#contact">Contact</a><a href="/blog">Journal</a><a href="white-label.html" target="_blank" rel="noopener">White Label</a><a href="lamura-os.html">Lumora OS</a>
-      </div>
-      <a class="btn btn-primary" href="#contact">Start Your Brand</a>
-    </div>
-  </nav>
+  <header class="top"><nav class="nav" aria-label="Main navigation">
+<a href="/" class="logo" aria-label="Lumora home"><img class="logo-image" src="/lumora-logo.png" alt="Lumora"></a>
+<div class="nav-links" id="primary-nav">
+<details class="nav-group"><summary><span data-en="Home" data-zh="首頁">Home</span></summary><div class="nav-menu"><a href="/#why" data-en="Why Lumora" data-zh="Why Lumora｜為什麼選擇 LUMORA">Why Lumora</a><a href="/#process" data-en="How It Works" data-zh="How It Works｜服務流程">How It Works</a></div></details>
+<details class="nav-group"><summary><span data-en="AI Team" data-zh="AI 團隊">AI Team</span></summary><div class="nav-menu"><a href="/demo" data-en="AROX AI Team Demo" data-zh="AROX AI Team Demo｜AROX AI 團隊示範">AROX AI Team Demo</a></div></details>
+<details class="nav-group"><summary><span data-en="AI Marketing" data-zh="AI 行銷">AI Marketing</span></summary><div class="nav-menu"><a href="/#gallery" data-en="Personal" data-zh="Personal｜個人形象">Personal</a><a href="/#brand-campaign" data-en="Branding" data-zh="Branding｜品牌視覺">Branding</a><a href="/#pricing" data-en="Pricing" data-zh="Pricing｜方案價格">Pricing</a></div></details>
+<details class="nav-group"><summary><span data-en="E-commerce" data-zh="電商方案">E-commerce</span></summary><div class="nav-menu"><a href="/ecommerce.html" data-en="E-commerce Overview &amp; Referral Links" data-zh="AI 電商介紹與推薦入口">E-commerce Overview &amp; Referral Links</a><a href="/cj-store.html#shop" data-en="CJ Curated Store · 30 styles" data-zh="CJ 精選商品頁 · 30 款">CJ Curated Store · 30 styles</a><a href="/ecommerce.html#cj-demo" data-en="CJ Commerce Skill Demo" data-zh="CJ 跨境電商 Skill 展示">CJ Commerce Skill Demo</a></div></details>
+<a href="/#faq" data-en="FAQ" data-zh="FAQ｜常見問題">FAQ</a><a href="/blog" data-en="Journal" data-zh="Journal｜專欄">Journal</a><a href="/lamura-os.html" data-en="Our Work" data-zh="Our Work｜作品案例">Our Work</a><a href="/#contact" data-en="Contact" data-zh="Contact｜聯絡我們">Contact</a>
+</div>
+<button class="nav-toggle" type="button" aria-controls="primary-nav" aria-expanded="false" aria-label="Open menu"><span></span><span></span><span></span></button>
+<button class="language-toggle" type="button" aria-label="Switch language"><span class="lang-current">EN</span><span class="language-divider">/</span><span class="lang-next">繁中</span></button>
+<a class="btn btn-primary nav-cta" href="/#contact"><span>Contact ↗</span></a>
+</nav></header>
 
   <main id="top">
     <section class="hero">
@@ -198,4 +226,4 @@
     const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting)entry.target.classList.add('show')}),{threshold:.12});
     document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
   </script>
-</body>
+<script>(()=>{const t=document.querySelector('.nav-toggle'),m=document.getElementById('primary-nav'),l=document.querySelector('.language-toggle');const close=()=>{if(t&&m){m.classList.remove('open');t.setAttribute('aria-expanded','false');t.setAttribute('aria-label','Open menu')}};if(t&&m){t.addEventListener('click',()=>{const open=t.getAttribute('aria-expanded')!=='true';m.classList.toggle('open',open);t.setAttribute('aria-expanded',String(open));t.setAttribute('aria-label',open?'Close menu':'Open menu')});m.querySelectorAll('a').forEach(a=>a.addEventListener('click',close));document.addEventListener('click',e=>{if(!e.target.closest('.nav'))close()})}if(l){let zh=false;l.addEventListener('click',()=>{zh=!zh;document.querySelectorAll('.nav [data-en][data-zh]').forEach(x=>x.textContent=zh?x.dataset.zh:x.dataset.en);l.classList.toggle('zh-active',zh);l.setAttribute('aria-label',zh?'切換至英文':'Switch language')})}})();</script></body>
