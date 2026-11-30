@@ -61,7 +61,7 @@ function validateItems(items){
   const out=[];
   for(const row of items){
     const pid=String(row?.pid||''),vid=String(row?.vid||''),quantity=Number(row?.quantity);
-    if(!/^\d{10,25}$/.test(pid)||!/^[A-Za-z0-9-]{8,80}$/.test(vid)||!Number.isInteger(quantity)||quantity<1||quantity>5)return null;
+    if(!ALLOWED_PRODUCT_IDS.has(pid)||!/^[A-Za-z0-9-]{8,80}$/.test(vid)||!Number.isInteger(quantity)||quantity<1||quantity>5)return null;
     out.push({pid,vid,quantity});
   }
   return out;
