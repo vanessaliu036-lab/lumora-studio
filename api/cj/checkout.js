@@ -201,7 +201,6 @@ export default async function handler(req,res){
       if(balance+0.001<estimatedCost)return res.status(409).json({ok:false,error:'CJ account balance is too low to cover this supplier order and shipping.'});
       const itemTotal=money(priced.reduce((sum,x)=>sum+x.unit*x.quantity,0)),total=money(itemTotal+method.price);
       const ppItems=priced.map(x=>({name:(x.name+' · '+x.option).slice(0,120),sku:itemSku(x.pid,x.vid),quantity:String(x.quantity),category:'PHYSICAL_GOODS',unit_amount:{currency_code:'USD',value:amount(x.unit)}}));
-      ppItems.push({name:'Shipping',sku:'LUMORA-SHIPPING',quantity:'1',category:'PHYSICAL_GOODS',unit_amount:{currency_code:'USD',value:amount(method.price)}});
       const body={intent:'CAPTURE',purchase_units:[{
         reference_id:'LUMORA-CJ-CHECKOUT',custom_id:'LUMORA:SHIP:'+encodeURIComponent(method.name),invoice_id:'LM-'+randomUUID().replace(/-/g,'').slice(0,24),
         payee:{merchant_id:process.env.PAYPAL_MERCHANT_ID},items:ppItems,amount:{currency_code:'USD',value:amount(total),breakdown:{item_total:{currency_code:'USD',value:amount(itemTotal)},shipping:{currency_code:'USD',value:amount(method.price)}}},
@@ -231,7 +230,8 @@ export default async function handler(req,res){
     const keys=lines.map(x=>parseSku(x.sku)).filter(Boolean);
     const details=new Map();
     for(const key of keys)if(!details.has(key.pid))details.set(key.pid,await product(key.pid));
-    const fulfillment=await ensureCJOrder({...paid,id:paypalOrderId,purchase_units:paid.purchase_units?.length?paid.purchase_units:prior.purchase_units},details);
+    const capturedUnit=paid.purchase_units?.[0]||{};
+    const fulfillment=await ensureCJOrder({...paid,id:paypalOrderId,purchase_units:[{...sourceUnit,...capturedUnit,items:sourceUnit.items,shipping:sourceUnit.shipping,custom_id:sourceUnit.custom_id,reference_id:sourceUnit.reference_id,invoice_id:sourceUnit.invoice_id,payee:sourceUnit.payee}]},details);
     return res.status(200).json({ok:true,payment:'COMPLETED',fulfillment:'PAID',orderNumber:fulfillment.orderNumber,cjOrderId:fulfillment.orderId});
   }catch(error){
     return res.status(502).json({ok:false,payment:'verify in PayPal',fulfillment:'needs attention',orderId:paypalOrderId,error:'Payment may have been approved, but CJ fulfillment did not finish. Retry this page or reconcile the order before charging the supplier again.'});
