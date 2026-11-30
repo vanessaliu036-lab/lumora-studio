@@ -2,7 +2,7 @@
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="Shop LUMORA’s curated edit of handbags, women’s shoes and outerwear. Explore supplier images and selectable product options.">
-<title>LUMORA Store | Handbags, Shoes & Outerwear</title>
+<title>Shop & Cart Demo | LUMORA</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:dark;--bg:#100d24;--panel:#1c1732;--line:#3b3155;--ink:#f8f5ff;--muted:#c2b9d3;--mint:#8bf4dc;--rose:#f6acd0;--lav:#c1a8ff;--gold:#e6c995}
@@ -41,9 +41,9 @@ dialog{width:min(1080px,calc(100% - 28px));max-width:none;max-height:92vh;paddin
         <a href="/#pricing" data-en="Pricing" data-zh="Pricing｜方案價格">Pricing</a>
       </div></details>
       <details class="nav-group"><summary><span data-en="E-commerce" data-zh="電商方案">E-commerce</span></summary><div class="nav-menu">
-        <a href="/ecommerce.html" data-en="E-commerce Overview &amp; Referral Links" data-zh="AI 電商介紹與推薦入口">E-commerce Overview &amp; Referral Links</a>
-        <a href="/cj-store.html#shop" data-en="CJ Curated Store · 30 styles" data-zh="CJ 精選商品頁 · 30 款">CJ Curated Store · 30 styles</a>
-        <a href="/ecommerce.html#cj-demo" data-en="CJ Commerce Skill Demo" data-zh="CJ 跨境電商 Skill 展示">CJ Commerce Skill Demo</a>
+        <a href="/ecommerce.html" data-en="E-commerce Overview" data-zh="電商方案介紹">E-commerce Overview</a>
+        <a href="/cj-store.html" data-en="Shop &amp; Cart Demo" data-zh="商店與購物車展示">Shop &amp; Cart Demo</a>
+        
       </div></details>
       <a href="/#faq" data-en="FAQ" data-zh="FAQ｜常見問題">FAQ</a>
       <a href="/blog" data-en="Journal" data-zh="Journal｜專欄">Journal</a>
@@ -56,7 +56,7 @@ dialog{width:min(1080px,calc(100% - 28px));max-width:none;max-height:92vh;paddin
     
     <a class="btn btn-primary nav-cta" href="/#contact"><span>Contact ↗</span></a>
   </nav></header>
-<main class="wrap"><section class="hero" id="bags"><div><div class="eyebrow">LUMORA · CURATED COMMERCE</div><h1>From product feed<br>to polished shop.</h1><p>Explore an interactive catalogue of 30 styles across handbags, shoes and women’s outerwear. Browse supplier imagery, switch colors, choose sizes and see retail pricing update in the product detail.</p><a class="btn primary" href="#shop">Explore 30 styles ↓</a></div><div class="heroVisual"><img src="https://ae-pic-a1.aliexpress-media.com/kf/Sd024f25a51d14ceeb69950b51c75483by.jpg" alt="Minimal Crescent PU Shoulder Bag"><div class="heroTag">30 curated styles · Interactive options</div></div></section>
+<main class="wrap"><section class="hero" id="bags"><div><div class="eyebrow">LUMORA · SHOP & CART DEMO</div><h1>From product feed<br>to a polished shop.</h1><p>Explore an interactive catalogue of 30 styles across handbags, shoes and women’s outerwear. Browse supplier imagery, switch colors, choose sizes and see retail pricing update in the product detail.</p><a class="btn primary" href="#shop">Explore 30 styles ↓</a></div><div class="heroVisual"><img src="https://ae-pic-a1.aliexpress-media.com/kf/Sd024f25a51d14ceeb69950b51c75483by.jpg" alt="Minimal Crescent PU Shoulder Bag"><div class="heroTag">30 curated styles · Interactive options</div></div></section>
 <section id="shop"><div class="sectionHead"><div><div class="eyebrow">THE LUMORA EDIT · 30 STYLES</div><h2>Handbags, shoes & outerwear</h2></div><span class="note">LUMORA retail prices · 40% markup</span></div><div class="filters" role="group" aria-label="Filter products"><button class="filter" data-filter="all" aria-pressed="true">All 30</button><button class="filter" data-filter="bags" aria-pressed="false">Handbags · 10</button><button class="filter" data-filter="shoes" aria-pressed="false">Shoes · 10</button><button class="filter" data-filter="outerwear" aria-pressed="false">Women’s outerwear · 10</button></div><div id="products" class="grid"></div></section></main>
 <footer><div class="wrap">LUMORA · 30 curated styles. Product options and retail pricing are previewed here; checkout and fulfillment are not connected.</div></footer>
 <dialog id="detailDialog"><div class="detail"><div class="gallery"><img id="mainImage" class="mainImage" src="" alt=""><div class="thumbs" id="thumbs"></div><div class="galleryCount" id="galleryCount"></div></div><div class="detailBody"><div class="dialogTop"><div><div class="eyebrow" id="detailCategory"></div><h2 id="detailName"></h2></div><button class="close" id="closeDetail" aria-label="Close">×</button></div><p class="detailDesc" id="detailDesc"></p><div class="priceRow"><strong class="price" id="detailPrice"></strong><span class="stock">LUMORA retail</span></div><div id="variants" class="variantList"></div><div id="selection" class="selection"></div><button class="btn primary addToCart" id="addToCart" type="button">Add to shopping bag</button><p class="note" id="detailNote">Product options preview.</p></div></div></dialog><dialog id="cartDialog" class="cartDialog"><div class="cartHead"><h2>Your shopping bag</h2><button class="close" id="closeCart" aria-label="Close shopping bag">×</button></div><div id="cartItems" class="cartItems"></div><div class="cartSummary"><span>Subtotal</span><strong id="cartSubtotal">$0.00</strong></div><div class="checkoutNotice">Checkout is not connected yet. Items are saved only in this browser; no order or payment has been submitted. Stock, shipping and fulfillment still need to be connected.</div><div class="cartActions"><button class="btn" id="continueShopping" type="button">Continue shopping</button><button class="btn primary" type="button" disabled>Checkout unavailable</button></div></dialog>
