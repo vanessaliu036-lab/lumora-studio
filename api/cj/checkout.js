@@ -87,7 +87,7 @@ function parseSku(sku){
   const text=String(sku||''),i=text.indexOf('~');
   if(i<1)return null;
   const pid=text.slice(0,i),vid=text.slice(i+1);
-  return /^\d{10,25}$/.test(pid)&&/^[A-Za-z0-9-]{8,80}$/.test(vid)?{pid,vid}:null;
+  return ALLOWED_PRODUCT_IDS.has(pid)&&/^[A-Za-z0-9-]{8,80}$/.test(vid)?{pid,vid}:null;
 }
 function returnURL(){return 'https://lumora-studiokh.vercel.app/ecommerce.html?paypal=success&token={token}'}
 function cancelURL(){return 'https://lumora-studiokh.vercel.app/ecommerce.html?paypal=cancel'}
@@ -105,8 +105,8 @@ async function ensureCJOrder(order,details){
   const pu=order.purchase_units?.[0],shipping=pu?.shipping,shipAddr=shipping?.address;
   if(!pu||!shipping||!shipAddr)throw Error('PayPal order has no shipping address');
   const rawMethod=String(pu.custom_id||'');
-  if(!rawMethod.startsWith('SHIP:'))throw Error('Shipping method missing from approved payment');
-  const logisticName=decodeURIComponent(rawMethod.slice(5));
+  if(!rawMethod.startsWith('LUMORA:SHIP:'))throw Error('Shipping method missing from approved payment');
+  const logisticName=decodeURIComponent(rawMethod.slice('LUMORA:SHIP:'.length));
   const lines=Array.isArray(pu.items)?pu.items:[],products=[];
   for(const line of lines){
     if(String(line.sku||'')==='LUMORA-SHIPPING')continue;
@@ -153,17 +153,34 @@ async function ensureCJOrder(order,details){
 export default async function handler(req,res){
   res.setHeader('Content-Type','application/json; charset=utf-8');res.setHeader('Cache-Control','no-store');
   if(req.method==='GET'&&req.query.action==='status'){
-    const paypalConfigured=!!(process.env.PAYPAL_CLIENT_ID&&process.env.PAYPAL_CLIENT_SECRET);
+    const paypalConfigured=!!(process.env.PAYPAL_CLIENT_ID&&process.env.PAYPAL_CLIENT_SECRET&&process.env.PAYPAL_MERCHANT_ID);
     const cjConfigured=!!process.env.CJ_API_KEY;
     const live=process.env.PAYPAL_ENV==='live';
-    const enabled=paypalConfigured&&cjConfigured&&(!live||process.env.CJ_ORDERS_ENABLED==='1');
-    return res.status(200).json({ok:true,ready:enabled,mode:live?'live':'sandbox',paypalConfigured,cjConfigured,cjLiveOrdersEnabled:process.env.CJ_ORDERS_ENABLED==='1'});
+    const autoPayLimit=Number(process.env.CJ_AUTO_PAY_MAX_USD||0);
+    const enabled=paypalConfigured&&cjConfigured&&(!live||(process.env.CJ_ORDERS_ENABLED==='1'&&autoPayLimit>0));
+    return res.status(200).json({ok:true,ready:enabled,mode:live?'live':'sandbox',paypalConfigured,cjConfigured,cjLiveOrdersEnabled:process.env.CJ_ORDERS_ENABLED==='1',liveSupplierSpendLimitConfigured:autoPayLimit>0});
   }
   if(req.method!=='POST'){res.setHeader('Allow','GET, POST');return res.status(405).json({ok:false,error:'Method not allowed'})}
   const action=String(req.body?.action||'');
-  if(!['create','capture'].includes(action))return res.status(400).json({ok:false,error:'Unknown checkout action'});
-  if(!process.env.CJ_API_KEY||!process.env.PAYPAL_CLIENT_ID||!process.env.PAYPAL_CLIENT_SECRET)return res.status(503).json({ok:false,error:'CJ API and PayPal merchant credentials must be configured first'});
-  if(process.env.PAYPAL_ENV==='live'&&process.env.CJ_ORDERS_ENABLED!=='1')return res.status(503).json({ok:false,error:'Live CJ order placement is not enabled'});
+  if(!['quote','create','capture'].includes(action))return res.status(400).json({ok:false,error:'Unknown checkout action'});
+  if(!process.env.CJ_API_KEY)return res.status(503).json({ok:false,error:'CJ API is not configured'});
+  if(action==='quote'){
+    const address=validateAddress(req.body.address),items=validateItems(req.body.items);
+    if(!address||!items)return res.status(400).json({ok:false,error:'Complete delivery details and product options are required'});
+    try{
+      const details=new Map(),priced=[];
+      for(const item of items){
+        let p=details.get(item.pid);if(!p){p=await product(item.pid);details.set(item.pid,p)}
+        const v=p.variants.find(x=>x.vid===item.vid);
+        if(!v||v.stock!==null&&v.stock<item.quantity)return res.status(409).json({ok:false,error:'A selected CJ option is unavailable'});
+        priced.push({cost:v.cost,retail:money(v.cost*1.4),quantity:item.quantity});
+      }
+      const methods=await quote(items,address);
+      return res.status(200).json({ok:true,methods,retailSubtotal:amount(priced.reduce((sum,x)=>sum+x.retail*x.quantity,0))});
+    }catch(error){return res.status(502).json({ok:false,error:'Could not get CJ delivery options. '+String(error.message||'Please try again.')})}
+  }
+  if(!process.env.PAYPAL_CLIENT_ID||!process.env.PAYPAL_CLIENT_SECRET||!process.env.PAYPAL_MERCHANT_ID)return res.status(503).json({ok:false,error:'PayPal merchant credentials must be configured first'});
+  if(process.env.PAYPAL_ENV==='live'&&(process.env.CJ_ORDERS_ENABLED!=='1'||Number(process.env.CJ_AUTO_PAY_MAX_USD||0)<=0))return res.status(503).json({ok:false,error:'Live CJ ordering and a supplier spend limit must be configured first'});
   if(action==='create'){
     const address=validateAddress(req.body.address),items=validateItems(req.body.items),logisticName=clean(req.body.logisticName,120);
     if(!address||!items||!logisticName)return res.status(400).json({ok:false,error:'Complete delivery details, product options, and shipping method are required'});
@@ -179,14 +196,15 @@ export default async function handler(req,res){
       const methods=await quote(items,address),method=methods.find(x=>x.name===logisticName);
       if(!method)return res.status(409).json({ok:false,error:'The selected shipping method is no longer available. Recalculate shipping.'});
       const estimatedCost=money(priced.reduce((sum,x)=>sum+x.cost*x.quantity,0)+method.price);
+      if(process.env.PAYPAL_ENV==='live'&&estimatedCost>Number(process.env.CJ_AUTO_PAY_MAX_USD||0))return res.status(409).json({ok:false,error:'This order exceeds the configured supplier spend limit.'});
       const balance=await supplierBalance();
       if(balance+0.001<estimatedCost)return res.status(409).json({ok:false,error:'CJ account balance is too low to cover this supplier order and shipping.'});
       const itemTotal=money(priced.reduce((sum,x)=>sum+x.unit*x.quantity,0)),total=money(itemTotal+method.price);
       const ppItems=priced.map(x=>({name:(x.name+' · '+x.option).slice(0,120),sku:itemSku(x.pid,x.vid),quantity:String(x.quantity),category:'PHYSICAL_GOODS',unit_amount:{currency_code:'USD',value:amount(x.unit)}}));
       ppItems.push({name:'Shipping',sku:'LUMORA-SHIPPING',quantity:'1',category:'PHYSICAL_GOODS',unit_amount:{currency_code:'USD',value:amount(method.price)}});
       const body={intent:'CAPTURE',purchase_units:[{
-        reference_id:'lumora-commerce',custom_id:'SHIP:'+encodeURIComponent(method.name),invoice_id:'LM-'+randomUUID().replace(/-/g,'').slice(0,24),
-        items:ppItems,amount:{currency_code:'USD',value:amount(total),breakdown:{item_total:{currency_code:'USD',value:amount(itemTotal)},shipping:{currency_code:'USD',value:amount(method.price)}}},
+        reference_id:'LUMORA-CJ-CHECKOUT',custom_id:'LUMORA:SHIP:'+encodeURIComponent(method.name),invoice_id:'LM-'+randomUUID().replace(/-/g,'').slice(0,24),
+        payee:{merchant_id:process.env.PAYPAL_MERCHANT_ID},items:ppItems,amount:{currency_code:'USD',value:amount(total),breakdown:{item_total:{currency_code:'USD',value:amount(itemTotal)},shipping:{currency_code:'USD',value:amount(method.price)}}},
         shipping:{name:{full_name:address.name},address:{address_line_1:address.line1,address_line_2:address.line2||undefined,admin_area_2:address.city,admin_area_1:address.region,postal_code:address.postalCode,country_code:address.countryCode},phone_number:{country_code:address.phoneCountryCode,national_number:address.phoneNationalNumber}}
       }],payment_source:{paypal:{experience_context:{brand_name:'LUMORA',shipping_preference:'SET_PROVIDED_ADDRESS',user_action:'PAY_NOW',return_url:returnURL(),cancel_url:cancelURL()}}}};
       const created=await paypal('/v2/checkout/orders',{method:'POST',body,requestId:randomUUID()});
@@ -199,6 +217,8 @@ export default async function handler(req,res){
   if(!/^[A-Z0-9-]{8,80}$/i.test(paypalOrderId))return res.status(400).json({ok:false,error:'Invalid PayPal order id'});
   try{
     const prior=await paypal('/v2/checkout/orders/'+encodeURIComponent(paypalOrderId));
+    const sourceUnit=prior.purchase_units?.[0];
+    if(prior.intent!=='CAPTURE'||!sourceUnit||sourceUnit.reference_id!=='LUMORA-CJ-CHECKOUT'||!String(sourceUnit.invoice_id||'').startsWith('LM-')||sourceUnit.payee?.merchant_id!==process.env.PAYPAL_MERCHANT_ID)throw Error('PayPal order does not belong to this LUMORA merchant');
     let paid=prior;
     if(prior.status!=='COMPLETED'){
       if(prior.status!=='APPROVED')return res.status(409).json({ok:false,error:'PayPal order has not been approved'});
