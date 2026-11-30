@@ -26,7 +26,7 @@
       --sans:"DM Sans", Arial, sans-serif;
     }
     *{box-sizing:border-box}
-    html{scroll-behavior:auto}
+    html{scroll-behavior:auto}section[id]{scroll-margin-top:150px}
     body{
       margin:0;
       color:var(--ink);
@@ -52,9 +52,9 @@
     .nav{
       position:fixed; top:18px; left:50%; transform:translateX(-50%);
       width:min(1580px,calc(100% - 28px)); z-index:50;
-      display:flex; align-items:center; justify-content:space-between;
+      display:flex; align-items:center; justify-content:space-between; gap:14px;
       padding:12px 14px 12px 20px;
-      background:rgba(11,9,28,.5);
+      background:rgba(11,9,28,.94);
       border:1px solid var(--line);
       border-radius:999px;
       backdrop-filter:blur(22px);
@@ -508,7 +508,7 @@
     .success{display:none;text-align:center;padding:40px 8px}
     .success.show{display:block}
 
-    @media (min-width:1001px) and (max-width:1200px){
+    @media (min-width:1001px) and (max-width:1450px){
       .nav{gap:8px;padding:8px 10px 8px 14px}
       .nav .logo{margin-right:auto}
       .nav-toggle{display:block;flex:0 0 42px;order:3}
